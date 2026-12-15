@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login System</title>
+</head>
+<body>
+
+    <h2>Login Form</h2>
+
+    <form id="loginForm">
+        <label>Username:</label><br>
+        <input type="text" id="username" required>
+        <br><br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password" required>
+        <br><br>
+
+        <button type="submit" id="loginButton">Login</button>
+
+        <p id="errorMessage" style="color: red;"></p>
+        <p id="attemptsLeft">Attempts left: 3</p>
+    </form>
+
+    <script>
+        // Valid username and password
+        const validUsername = "admin";
+        const validPassword = "12345";
+
+        // Login attempts
+        let attempts = 0;
+        const maxAttempts = 3;
+
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            let errorMessage = document.getElementById("errorMessage");
+            let attemptsLeft = document.getElementById("attemptsLeft");
+            let loginButton = document.getElementById("loginButton");
+
+            if (username === validUsername && password === validPassword) {
+                errorMessage.style.color = "green";
+                errorMessage.textContent = "Login successful!";
+            } else {
+                attempts++;
+
+                errorMessage.style.color = "red";
+                errorMessage.textContent = "Invalid credential";
+
+                let remaining = maxAttempts - attempts;
+
+                attemptsLeft.textContent = "Attempts left: " + remaining;
+
+                if (attempts >= maxAttempts) {
+                    loginButton.disabled = true;
+                    errorMessage.textContent = "Invalid credential. Maximum attempts reached!";
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
